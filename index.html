@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ma Boutique Simple</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🛍️ Bienvenue dans ma boutique</h1>
+  </header>
+
+  <main>
+    <h2>Produits</h2>
+
+    <div class="produits">
+      <div class="produit">
+        <img src="images/pommade.jpg.webp" alt="Pommade">
+        <h3>Pommade</h3>
+        <p class="prix">2500 FCFA</p>
+        <button onclick="ajouterAuPanier('Pommade', 2500)">Ajouter</button>
+      </div>
+
+      <div class="produit">
+        <img src="images/gel-douche.jpg.webp" alt="Gel de douche">
+        <h3>Gel de douche</h3>
+        <p class="prix">3000 FCFA</p>
+        <button onclick="ajouterAuPanier('Gel de douche', 3000)">Ajouter</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Panier en bas -->
+  <footer>
+    <div id="panier">
+      <h2>🛒 Panier</h2>
+      <p>Total articles : <span id="panier-count">0</span></p>
+      <ul id="panier-list"></ul>
+      <p>Total : <span id="panier-total">0</span> FCFA</p>
+      <button id="commander-btn" onclick="commander()">Commander via WhatsApp</button>
+    </div>
+  </footer>
+
+  <script>
+    let panier = [];
+    let total = 0;
+
+    function ajouterAuPanier(produit, prix) {
+      panier.push({nom: produit, prix: prix});
+      total += prix;
+      majPanier();
+    }
+
+    function retirerDuPanier(index) {
+      total -= panier[index].prix;
+      panier.splice(index, 1);
+      majPanier();
+    }
+
+    function majPanier() {
+      document.getElementById('panier-count').textContent = panier.length;
+      document.getElementById('panier-total').textContent = total;
+
+      let panierList = document.getElementById('panier-list');
+      panierList.innerHTML = "";
+      panier.forEach((item, index) => {
+        let li = document.createElement('li');
+        li.textContent = item.nom + " - " + item.prix + " FCFA ";
+        
+        // Bouton retirer
+        let btnRetirer = document.createElement('button');
+        btnRetirer.textContent = "❌ Retirer";
+        btnRetirer.style.marginLeft = "10px";
+        btnRetirer.onclick = () => retirerDuPanier(index);
+
+        li.appendChild(btnRetirer);
+        panierList.appendChild(li);
+      });
+    }
+
+    function commander() {
+      if (panier.length === 0) {
+        alert("Votre panier est vide !");
+        return;
+      }
+
+      // Récupérer date et heure
+      let now = new Date();
+      let date = now.toLocaleDateString("fr-FR");
+      let heure = now.toLocaleTimeString("fr-FR");
+
+      let produits = panier.map(item => item.nom + " (" + item.prix + " FCFA)").join(", ");
+      let message = "Bonjour, je voudrais commander : " + produits + 
+                    ". Total : " + total + " FCFA" + 
+                    " | Date : " + date + " à " + heure;
+
+      let url = "https://wa.me/055190437?text=" + encodeURIComponent(message);
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>

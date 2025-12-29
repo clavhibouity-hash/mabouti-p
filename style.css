@@ -1,0 +1,100 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9f9f9;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+header {
+  background: linear-gradient(135deg, #27ae60, #2ecc71);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+main {
+  padding: 20px;
+}
+
+.produits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.produit {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 15px;
+  text-align: center;
+}
+
+.produit img {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+.prix {
+  font-weight: bold;
+  color: #27ae60;
+  margin-bottom: 15px;
+}
+
+button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+#commander-btn {
+  background-color: #25D366; /* vert WhatsApp */
+  color: white;
+  margin-top: 15px;
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+footer {
+  background-color: #fff;
+  padding: 20px;
+  border-top: 2px solid #ddd;
+  margin-top: 30px;
+}
+
+#panier {
+  max-width: 500px;
+  margin: auto;
+  text-align: center;
+}
+
+#panier ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+#panier ul li {
+  margin-bottom: 8px;
+}
+
+#panier ul li button {
+  background-color: #e74c3c;
+  color: white;
+  font-size: 12px;
+  padding: 4px 8px;
+}
